@@ -1,0 +1,14 @@
+name: Keep Denebola Web KEEP AWAKE
+
+on:
+  schedule:
+    - cron: '*/5 * * * *' # Runs every 5 mins to prevent spin-down even if GitHub delays the queue
+  workflow_dispatch:      # Allows manual testing from the Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Denebola API Health Route
+        run: |
+          curl -f -s --max-time 60 https://denebola-telehealth-web.onrender.com/
